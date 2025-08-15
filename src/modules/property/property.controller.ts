@@ -8,6 +8,7 @@ import {
   Delete,
   UsePipes,
   ValidationPipe,
+  Headers,
 } from '@nestjs/common';
 import { PropertyService } from './property.service';
 import { CreatePropertyDto } from './dto/create-property.dto';
@@ -38,7 +39,9 @@ export class PropertyController {
   update(
     @Param('id') id: string,
     @Body() updatePropertyDto: UpdatePropertyDto,
+    @Headers() header: Headers,
   ) {
+    console.log(`the header is: ${JSON.stringify(header)}`);
     return this.propertyService.update(+id, updatePropertyDto);
   }
 

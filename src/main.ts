@@ -6,13 +6,13 @@ import { ValidationPipe } from '@nestjs/common';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // --- Swagger setup ---
-  const config = new DocumentBuilder()
-    .setTitle('My API')
-    .setDescription('API documentation')
-    .setVersion('1.0')
-    .addBearerAuth()
-    .build();
+  // // --- Swagger setup ---
+  // const config = new DocumentBuilder()
+  //   .setTitle('My API')
+  //   .setDescription('API documentation')
+  //   .setVersion('1.0')
+  //   .addBearerAuth()
+  //   .build();
 
   app.setGlobalPrefix('api');
 
@@ -25,8 +25,8 @@ async function bootstrap() {
     }),
   );
 
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api-docs', app, document);
+  // const document = SwaggerModule.createDocument(app, config);
+  // SwaggerModule.setup('api-docs', app, document);
 
   const port = process.env.PORT ?? 3131;
   await app.listen(port);
